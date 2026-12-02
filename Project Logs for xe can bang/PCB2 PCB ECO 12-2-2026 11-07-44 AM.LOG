@@ -1,0 +1,7 @@
+Removed Pin From Net: NetName=GND Pin=P2-1
+Removed Pin From Net: NetName=A02 Pin=P2-2
+Removed Pin From Net: NetName=A01 Pin=P2-3
+Added Pin To Net: NetName=A02 Pin=P2-1
+Added Pin To Net: NetName=A01 Pin=P2-2
+Added Pin To Net: NetName=GND Pin=P2-3
+Added Room: Name=Sheet2

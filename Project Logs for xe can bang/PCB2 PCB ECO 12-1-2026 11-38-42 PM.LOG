@@ -1,0 +1,72 @@
+Change Component Designator: OldDesignator=R? NewDesignator=R1
+Added Component: Designator=C9(CN2)
+Add component (AddParameter): Name = "Value"; Value = "0.1uF"; VariantName = "[No Variations]"
+Added Component: Designator=C10(CP2/5)
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-Jul-2002"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionNote"; Value = "Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PackageReference"; Value = "C0805"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "VALUE"; Value = "C?"; VariantName = "[No Variations]"
+Added Component: Designator=C11(CN2)
+Add component (AddParameter): Name = "Value"; Value = "0.1uF"; VariantName = "[No Variations]"
+Added Component: Designator=C12(CN2)
+Add component (AddParameter): Name = "Value"; Value = "0.1uF"; VariantName = "[No Variations]"
+Added Component: Designator=HD1(HED3)
+Add component (AddParameter): Name = "Value"; Value = "Header 3"; VariantName = "[No Variations]"
+Added Component: Designator=HD2(HED3)
+Add component (AddParameter): Name = "Value"; Value = "Header 3"; VariantName = "[No Variations]"
+Added Component: Designator=HD3(HED3)
+Add component (AddParameter): Name = "Value"; Value = "Header 3"; VariantName = "[No Variations]"
+Added Component: Designator=HD4(HED3)
+Add component (AddParameter): Name = "Value"; Value = "Header 3"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=C10-2
+Added Pin To Net: NetName=GND Pin=C11-1
+Added Pin To Net: NetName=VBAT Pin=C11-2
+Added Pin To Net: NetName=GND Pin=HD1-1
+Added Pin To Net: NetName=+3V3 Pin=HD2-3
+Added Pin To Net: NetName=GND Pin=HD3-1
+Added Pin To Net: NetName=IN4 Pin=U4-11
+Added Pin To Net: NetName=IN3 Pin=U4-12
+Added Pin To Net: NetName=IN1 Pin=U4-14
+Change Net Name : Old Net Name=IN2 New Net Name=NetC7_12
+Change Net Name : Old Net Name=NetC7_5 New Net Name=ENCA1
+Added Pin To Net: NetName=A01 Pin=C9-2
+Added Pin To Net: NetName=A01 Pin=HD1-3
+Added Pin To Net: NetName=A01 Pin=U4-4
+Added Net: Name=A01
+Added Pin To Net: NetName=A02 Pin=HD1-2
+Added Pin To Net: NetName=A02 Pin=U4-5
+Added Net: Name=A02
+Added Pin To Net: NetName=B01 Pin=C12-2
+Added Pin To Net: NetName=B01 Pin=HD3-3
+Added Pin To Net: NetName=B01 Pin=U4-7
+Added Net: Name=B01
+Added Pin To Net: NetName=B02 Pin=C12-1
+Added Pin To Net: NetName=B02 Pin=HD3-2
+Added Pin To Net: NetName=B02 Pin=U4-6
+Added Net: Name=B02
+Added Pin To Net: NetName=ENCA2 Pin=C7-4
+Added Pin To Net: NetName=ENCA2 Pin=HD2-1
+Added Pin To Net: NetName=ENCA2 Pin=U1-19
+Added Net: Name=ENCA2
+Added Pin To Net: NetName=ENCB1 Pin=C7-3
+Added Pin To Net: NetName=ENCB1 Pin=HD4-2
+Added Pin To Net: NetName=ENCB1 Pin=U1-18
+Added Net: Name=ENCB1
+Added Pin To Net: NetName=ENCB2 Pin=C7-2
+Added Pin To Net: NetName=ENCB2 Pin=HD4-1
+Added Pin To Net: NetName=ENCB2 Pin=U1-17
+Added Net: Name=ENCB2
+Added Pin To Net: NetName=IN2 Pin=C7-10
+Added Pin To Net: NetName=IN2 Pin=U1-25
+Added Pin To Net: NetName=IN2 Pin=U4-15
+Added Net: Name=IN2
+Added Member To Class: ClassName=Sheet2 Member=Component C9 104
+Added Member To Class: ClassName=Sheet2 Member=Component C10 Cap Pol3
+Added Member To Class: ClassName=Sheet2 Member=Component C11 104
+Added Member To Class: ClassName=Sheet2 Member=Component C12 104
+Added Member To Class: ClassName=Sheet2 Member=Component HD1 Header 3
+Added Member To Class: ClassName=Sheet2 Member=Component HD2 Header 3
+Added Member To Class: ClassName=Sheet2 Member=Component HD3 Header 3
+Added Member To Class: ClassName=Sheet2 Member=Component HD4 Header 3
+Added Room: Name=Sheet2

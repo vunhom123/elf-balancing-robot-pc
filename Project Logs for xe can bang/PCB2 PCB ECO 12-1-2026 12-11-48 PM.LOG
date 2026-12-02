@@ -1,0 +1,62 @@
+Added Pin To Net: NetName=ENA Pin=C7-8
+Added Pin To Net: NetName=IN1 Pin=C7-9
+Added Pin To Net: NetName=ENB Pin=C7-11
+Added Pin To Net: NetName=IN2 Pin=C7-12
+Added Pin To Net: NetName=GND Pin=C7-14
+Added Pin To Net: NetName=+5V Pin=C7-15
+Added Pin To Net: NetName=+3V3 Pin=C8-1
+Added Pin To Net: NetName=GND Pin=C8-2
+Added Pin To Net: NetName=INT Pin=C8-5
+Added Pin To Net: NetName=IN3 Pin=C8-6
+Added Pin To Net: NetName=IN4 Pin=C8-7
+Added Pin To Net: NetName=SDA Pin=C8-11
+Added Pin To Net: NetName=SCL Pin=C8-14
+Added Pin To Net: NetName=NetC7_1 Pin=C7-1
+Added Pin To Net: NetName=NetC7_1 Pin=U1-16
+Added Net: Name=NetC7_1
+Added Pin To Net: NetName=NetC7_2 Pin=C7-2
+Added Pin To Net: NetName=NetC7_2 Pin=U1-17
+Added Net: Name=NetC7_2
+Added Pin To Net: NetName=NetC7_3 Pin=C7-3
+Added Pin To Net: NetName=NetC7_3 Pin=U1-18
+Added Net: Name=NetC7_3
+Added Pin To Net: NetName=NetC7_4 Pin=C7-4
+Added Pin To Net: NetName=NetC7_4 Pin=U1-19
+Added Net: Name=NetC7_4
+Added Pin To Net: NetName=NetC7_5 Pin=C7-5
+Added Pin To Net: NetName=NetC7_5 Pin=U1-20
+Added Net: Name=NetC7_5
+Added Pin To Net: NetName=NetC7_6 Pin=C7-6
+Added Pin To Net: NetName=NetC7_6 Pin=U1-21
+Added Net: Name=NetC7_6
+Added Pin To Net: NetName=NetC7_7 Pin=C7-7
+Added Pin To Net: NetName=NetC7_7 Pin=U1-22
+Added Net: Name=NetC7_7
+Added Pin To Net: NetName=NetC7_10 Pin=C7-10
+Added Pin To Net: NetName=NetC7_10 Pin=U1-25
+Added Net: Name=NetC7_10
+Added Pin To Net: NetName=NetC7_13 Pin=C7-13
+Added Pin To Net: NetName=NetC7_13 Pin=U1-28
+Added Net: Name=NetC7_13
+Added Pin To Net: NetName=NetC8_3 Pin=C8-3
+Added Pin To Net: NetName=NetC8_3 Pin=U1-3
+Added Net: Name=NetC8_3
+Added Pin To Net: NetName=NetC8_4 Pin=C8-4
+Added Pin To Net: NetName=NetC8_4 Pin=U1-4
+Added Net: Name=NetC8_4
+Added Pin To Net: NetName=NetC8_8 Pin=C8-8
+Added Pin To Net: NetName=NetC8_8 Pin=U1-8
+Added Net: Name=NetC8_8
+Added Pin To Net: NetName=NetC8_9 Pin=C8-9
+Added Pin To Net: NetName=NetC8_9 Pin=U1-9
+Added Net: Name=NetC8_9
+Added Pin To Net: NetName=NetC8_10 Pin=C8-10
+Added Pin To Net: NetName=NetC8_10 Pin=U1-10
+Added Net: Name=NetC8_10
+Added Pin To Net: NetName=NetC8_12 Pin=C8-12
+Added Pin To Net: NetName=NetC8_12 Pin=U1-12
+Added Net: Name=NetC8_12
+Added Pin To Net: NetName=NetC8_15 Pin=C8-15
+Added Pin To Net: NetName=NetC8_15 Pin=U1-15
+Added Net: Name=NetC8_15
+Added Room: Name=Sheet2

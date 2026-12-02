@@ -1,0 +1,31 @@
+Removed Pin From Net: NetName=NetJP2_7 Pin=U1-16
+Removed Pin From Net: NetName=NetJP2_6 Pin=U1-17
+Removed Pin From Net: NetName=NetJP2_5 Pin=U1-18
+Removed Pin From Net: NetName=NetJP2_4 Pin=U1-19
+Removed Pin From Net: NetName=+5 Pin=U4-2
+Added Pin To Net: NetName=NetJP2_7 Pin=U1-19
+Added Pin To Net: NetName=NetJP2_6 Pin=U1-20
+Added Pin To Net: NetName=NetJP2_5 Pin=U1-21
+Added Pin To Net: NetName=NetJP2_4 Pin=U1-22
+Added Pin To Net: NetName=+3V3 Pin=U4-2
+Added Pin To Net: NetName=ENA Pin=U1-23
+Added Net: Name=ENA
+Added Pin To Net: NetName=ENB Pin=U1-26
+Added Net: Name=ENB
+Added Pin To Net: NetName=IN1 Pin=U1-24
+Added Net: Name=IN1
+Added Pin To Net: NetName=IN2 Pin=U1-27
+Added Net: Name=IN2
+Added Pin To Net: NetName=NetJP2_8 Pin=JP2-8
+Added Pin To Net: NetName=NetJP2_8 Pin=U1-18
+Added Net: Name=NetJP2_8
+Added Pin To Net: NetName=NetJP2_9 Pin=JP2-9
+Added Pin To Net: NetName=NetJP2_9 Pin=U1-17
+Added Net: Name=NetJP2_9
+Added Pin To Net: NetName=NetJP2_10 Pin=JP2-10
+Added Pin To Net: NetName=NetJP2_10 Pin=U1-16
+Added Net: Name=NetJP2_10
+Added Member To Class: ClassName=Sheet2 Member=Component C? Cap Pol3
+Added Member To Class: ClassName=Sheet2 Member=Component C? Cap Pol3
+Added Member To Class: ClassName=Sheet2 Member=Component C? Cap Pol3
+Added Room: Name=Sheet2

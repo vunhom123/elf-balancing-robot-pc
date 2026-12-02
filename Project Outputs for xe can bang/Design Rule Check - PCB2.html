@@ -1,0 +1,538 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 8em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD21\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">12/2/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">12:44:13 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:02</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc" class="file"><acronym title="C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc">C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">66</td></tr>
+</table>
+</td>
+</table><a name="ID4HKH3ANAQCWGHDRGCKNGXXEWHFU0SS3H2C3ZNKPW2IONSVTMF5SG"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSLWSYUSMYRSFBK25LEXWTZ4KICNQYUU1HXF1EAHNLFCHHHP41JUB">Clearance Constraint (Gap=12mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDKMZSFCZI23COP4OE5HCQPGXCVHO3WAAOAT4DQVYZLKHSG01R2AN">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDYUZWJYEWG1GPJSG0H0GROJNAUESL1ZJPBSYB3IJ3B4V3CJHVPYBL">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID1HBOUGPGKBMXNZW3OY1C1TQETJQFKEZT02IEEACGF0YLFQLZI3JC">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDDMR1UV51LY40K3AFCDIMAZJ3SBDPZUW2LZOUZ5LJE4NFGVUSN1CG">Width Constraint (Min=5mil) (Max=80mil) (Preferred=30mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDRVYFMTR45YSEEI10QERUWG4RUDGEH5WMWHSDDLBDKQTDZ2HGZWEF">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAZXUWEZQGFN3CPGCQZMPD5CEUFBYBXUMFKSNNHK15CZARREVQSPK">Hole Size Constraint (Min=1mil) (Max=100mil) (All)</a></td>
+<td class="column2">8</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDO0WLZCTT3XLROZUZC0F20UQFBHE44XFMAJALVMPDIFO2JHLRZWKD">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWOCIM5VVIOOXBFY4ZWMB1RTOCLW51DDEPR33JGPHGOD3TSKTP5FH">Minimum Solder Mask Sliver (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3YEQVI2YY3SW1LSXZLLGBIWZXPQR4OY0KEGDPH2VQGCSDODUI">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</a></td>
+<td class="column2">44</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXRGVW2TIPGC0NFJJBJZRMQOCC452MKGKNOWM2FBXLGZZU1H2Y2C">Silk to Silk (Clearance=10mil) (All),(All)</a></td>
+<td class="column2">3</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDKCWFHYN3OLP1O4H1YE5JK4SUJEFF0FEA3BRKJSKMFDDDJ5SFFNSK">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">11</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID3KXH0K44M5D2O4AIOHHM4NUQ0ODMLG3R4I1WPULSCDVVHCRSAJNM">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">66</td>
+</tr>
+</table><br><a name="IDAZXUWEZQGFN3CPGCQZMPD5CEUFBYBXUMFKSNNHK15CZARREVQSPK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Hole Size Constraint (Min=1mil) (Max=100mil) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3263.489mil|Location2.X=3390.723mil|Location1.Y=1504.383mil|Location2.Y=1631.617mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3263.489mil|Location2.X=3390.723mil|Location1.Y=1504.383mil|Location2.Y=1631.617mil|Absolute=True">Hole Size Constraint: (125.984mil &gt; 100mil) Pad U2-(3327.106mil,1568mil) on Multi-Layer Actual Hole Size = 125.984mil</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3268.489mil|Location2.X=3395.723mil|Location1.Y=2099.383mil|Location2.Y=2226.617mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3268.489mil|Location2.X=3395.723mil|Location1.Y=2099.383mil|Location2.Y=2226.617mil|Absolute=True">Hole Size Constraint: (125.984mil &gt; 100mil) Pad U2-(3332.106mil,2163mil) on Multi-Layer Actual Hole Size = 125.984mil</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1006.383mil|Location2.X=1133.617mil|Location1.Y=3432.383mil|Location2.Y=3559.617mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1006.383mil|Location2.X=1133.617mil|Location1.Y=3432.383mil|Location2.Y=3559.617mil|Absolute=True">Hole Size Constraint: (125.984mil &gt; 100mil) Pad U3-MH1(1070mil,3496mil) on Multi-Layer Actual Hole Size = 125.984mil</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2186.383mil|Location2.X=2313.617mil|Location1.Y=2802.383mil|Location2.Y=2929.617mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2186.383mil|Location2.X=2313.617mil|Location1.Y=2802.383mil|Location2.Y=2929.617mil|Absolute=True">Hole Size Constraint: (125.984mil &gt; 100mil) Pad U3-MH2(2250mil,2866mil) on Multi-Layer Actual Hole Size = 125.984mil</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1403.611mil|Location2.X=1524.861mil|Location1.Y=2535.732mil|Location2.Y=2656.982mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1403.611mil|Location2.X=1524.861mil|Location1.Y=2535.732mil|Location2.Y=2656.982mil|Absolute=True">Hole Size Constraint: (120mil &gt; 100mil) Via (1464.236mil,2596.357mil) from Top Layer to Bottom Layer Actual Hole Size = 120mil</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1403.611mil|Location2.X=1524.861mil|Location1.Y=697.732mil|Location2.Y=818.982mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1403.611mil|Location2.X=1524.861mil|Location1.Y=697.732mil|Location2.Y=818.982mil|Absolute=True">Hole Size Constraint: (120mil &gt; 100mil) Via (1464.236mil,758.357mil) from Top Layer to Bottom Layer Actual Hole Size = 120mil</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2309.611mil|Location2.X=2430.861mil|Location1.Y=2535.732mil|Location2.Y=2656.982mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2309.611mil|Location2.X=2430.861mil|Location1.Y=2535.732mil|Location2.Y=2656.982mil|Absolute=True">Hole Size Constraint: (120mil &gt; 100mil) Via (2370.236mil,2596.357mil) from Top Layer to Bottom Layer Actual Hole Size = 120mil</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2309.611mil|Location2.X=2430.861mil|Location1.Y=697.732mil|Location2.Y=818.982mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2309.611mil|Location2.X=2430.861mil|Location1.Y=697.732mil|Location2.Y=818.982mil|Absolute=True">Hole Size Constraint: (120mil &gt; 100mil) Via (2370.236mil,758.357mil) from Top Layer to Bottom Layer Actual Hole Size = 120mil</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID3YEQVI2YY3SW1LSXZLLGBIWZXPQR4OY0KEGDPH2VQGCSDODUI"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1056.66mil|Location2.X=1067.91mil|Location1.Y=458.09mil|Location2.Y=469.34mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1056.66mil|Location2.X=1067.91mil|Location1.Y=458.09mil|Location2.Y=469.34mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Arc (1037mil,489mil) on Top Overlay And Pad C9-2(1037mil,489mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2679.09mil|Location2.X=2690.34mil|Location1.Y=2944.09mil|Location2.Y=2955.34mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2679.09mil|Location2.X=2690.34mil|Location1.Y=2944.09mil|Location2.Y=2955.34mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Arc (2710mil,2975mil) on Top Overlay And Pad C4-1(2710mil,2975mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2679.09mil|Location2.X=2690.34mil|Location1.Y=3194.66mil|Location2.Y=3205.91mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2679.09mil|Location2.X=2690.34mil|Location1.Y=3194.66mil|Location2.Y=3205.91mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Arc (2710mil,3175mil) on Top Overlay And Pad C4-2(2710mil,3175mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3526.09mil|Location2.X=3537.34mil|Location1.Y=2749.09mil|Location2.Y=2760.34mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3526.09mil|Location2.X=3537.34mil|Location1.Y=2749.09mil|Location2.Y=2760.34mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Arc (3557mil,2780mil) on Top Overlay And Pad C6-2(3557mil,2780mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3526.09mil|Location2.X=3537.34mil|Location1.Y=2999.66mil|Location2.Y=3010.91mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3526.09mil|Location2.X=3537.34mil|Location1.Y=2999.66mil|Location2.Y=3010.91mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Arc (3557mil,2980mil) on Top Overlay And Pad C6-1(3557mil,2980mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=331.09mil|Location2.X=342.34mil|Location1.Y=2460.09mil|Location2.Y=2471.34mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=331.09mil|Location2.X=342.34mil|Location1.Y=2460.09mil|Location2.Y=2471.34mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Arc (362mil,2491mil) on Top Overlay And Pad C11-2(362mil,2491mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=389.09mil|Location2.X=400.34mil|Location1.Y=470.09mil|Location2.Y=481.34mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=389.09mil|Location2.X=400.34mil|Location1.Y=470.09mil|Location2.Y=481.34mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Arc (420mil,501mil) on Top Overlay And Pad C12-2(420mil,501mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=581.66mil|Location2.X=592.91mil|Location1.Y=2460.09mil|Location2.Y=2471.34mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=581.66mil|Location2.X=592.91mil|Location1.Y=2460.09mil|Location2.Y=2471.34mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Arc (562mil,2491mil) on Top Overlay And Pad C11-1(562mil,2491mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=639.66mil|Location2.X=650.91mil|Location1.Y=470.09mil|Location2.Y=481.34mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=639.66mil|Location2.X=650.91mil|Location1.Y=470.09mil|Location2.Y=481.34mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Arc (620mil,501mil) on Top Overlay And Pad C12-1(620mil,501mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=648.09mil|Location2.X=659.34mil|Location1.Y=3287.09mil|Location2.Y=3298.34mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=648.09mil|Location2.X=659.34mil|Location1.Y=3287.09mil|Location2.Y=3298.34mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Arc (679mil,3318mil) on Top Overlay And Pad C3-1(679mil,3318mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=648.09mil|Location2.X=659.34mil|Location1.Y=3537.66mil|Location2.Y=3548.91mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=648.09mil|Location2.X=659.34mil|Location1.Y=3537.66mil|Location2.Y=3548.91mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Arc (679mil,3518mil) on Top Overlay And Pad C3-2(679mil,3518mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=806.09mil|Location2.X=817.34mil|Location1.Y=458.09mil|Location2.Y=469.34mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=806.09mil|Location2.X=817.34mil|Location1.Y=458.09mil|Location2.Y=469.34mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Arc (837mil,489mil) on Top Overlay And Pad C9-1(837mil,489mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=556.375mil|Location2.X=567.625mil|Location1.Y=2449.617mil|Location2.Y=2460.867mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=556.375mil|Location2.X=567.625mil|Location1.Y=2449.617mil|Location2.Y=2460.867mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C11-1(562mil,2491mil) on Multi-Layer And Track (362mil,2451mil)(562mil,2451mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=556.375mil|Location2.X=567.625mil|Location1.Y=2521.133mil|Location2.Y=2532.383mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=556.375mil|Location2.X=567.625mil|Location1.Y=2521.133mil|Location2.Y=2532.383mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C11-1(562mil,2491mil) on Multi-Layer And Track (362mil,2531mil)(562mil,2531mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=518.117mil|Location2.X=529.367mil|Location1.Y=2485.375mil|Location2.Y=2496.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=518.117mil|Location2.X=529.367mil|Location1.Y=2485.375mil|Location2.Y=2496.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (6.484mil &lt; 10mil) Between Pad C11-1(562mil,2491mil) on Multi-Layer And Track (487mil,2491mil)(517mil,2491mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [6.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=356.375mil|Location2.X=367.625mil|Location1.Y=2449.617mil|Location2.Y=2460.867mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=356.375mil|Location2.X=367.625mil|Location1.Y=2449.617mil|Location2.Y=2460.867mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C11-2(362mil,2491mil) on Multi-Layer And Track (362mil,2451mil)(562mil,2451mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=356.375mil|Location2.X=367.625mil|Location1.Y=2521.133mil|Location2.Y=2532.383mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=356.375mil|Location2.X=367.625mil|Location1.Y=2521.133mil|Location2.Y=2532.383mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C11-2(362mil,2491mil) on Multi-Layer And Track (362mil,2531mil)(562mil,2531mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=614.375mil|Location2.X=625.625mil|Location1.Y=459.617mil|Location2.Y=470.867mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=614.375mil|Location2.X=625.625mil|Location1.Y=459.617mil|Location2.Y=470.867mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C12-1(620mil,501mil) on Multi-Layer And Track (420mil,461mil)(620mil,461mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=614.375mil|Location2.X=625.625mil|Location1.Y=531.133mil|Location2.Y=542.383mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=614.375mil|Location2.X=625.625mil|Location1.Y=531.133mil|Location2.Y=542.383mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C12-1(620mil,501mil) on Multi-Layer And Track (420mil,541mil)(620mil,541mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=576.117mil|Location2.X=587.367mil|Location1.Y=495.375mil|Location2.Y=506.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=576.117mil|Location2.X=587.367mil|Location1.Y=495.375mil|Location2.Y=506.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (6.484mil &lt; 10mil) Between Pad C12-1(620mil,501mil) on Multi-Layer And Track (545mil,501mil)(575mil,501mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [6.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=414.375mil|Location2.X=425.625mil|Location1.Y=459.617mil|Location2.Y=470.867mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=414.375mil|Location2.X=425.625mil|Location1.Y=459.617mil|Location2.Y=470.867mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C12-2(420mil,501mil) on Multi-Layer And Track (420mil,461mil)(620mil,461mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=414.375mil|Location2.X=425.625mil|Location1.Y=531.133mil|Location2.Y=542.383mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=414.375mil|Location2.X=425.625mil|Location1.Y=531.133mil|Location2.Y=542.383mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C12-2(420mil,501mil) on Multi-Layer And Track (420mil,541mil)(620mil,541mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=637.617mil|Location2.X=648.867mil|Location1.Y=3312.375mil|Location2.Y=3323.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=637.617mil|Location2.X=648.867mil|Location1.Y=3312.375mil|Location2.Y=3323.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C3-1(679mil,3318mil) on Multi-Layer And Track (639mil,3318mil)(639mil,3518mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=673.375mil|Location2.X=684.625mil|Location1.Y=3350.633mil|Location2.Y=3361.883mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=673.375mil|Location2.X=684.625mil|Location1.Y=3350.633mil|Location2.Y=3361.883mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (6.484mil &lt; 10mil) Between Pad C3-1(679mil,3318mil) on Multi-Layer And Track (679mil,3363mil)(679mil,3393mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [6.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=709.133mil|Location2.X=720.383mil|Location1.Y=3312.375mil|Location2.Y=3323.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=709.133mil|Location2.X=720.383mil|Location1.Y=3312.375mil|Location2.Y=3323.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C3-1(679mil,3318mil) on Multi-Layer And Track (719mil,3318mil)(719mil,3518mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=637.617mil|Location2.X=648.867mil|Location1.Y=3512.375mil|Location2.Y=3523.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=637.617mil|Location2.X=648.867mil|Location1.Y=3512.375mil|Location2.Y=3523.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C3-2(679mil,3518mil) on Multi-Layer And Track (639mil,3318mil)(639mil,3518mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=709.133mil|Location2.X=720.383mil|Location1.Y=3512.375mil|Location2.Y=3523.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=709.133mil|Location2.X=720.383mil|Location1.Y=3512.375mil|Location2.Y=3523.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C3-2(679mil,3518mil) on Multi-Layer And Track (719mil,3318mil)(719mil,3518mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2668.617mil|Location2.X=2679.867mil|Location1.Y=2969.375mil|Location2.Y=2980.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2668.617mil|Location2.X=2679.867mil|Location1.Y=2969.375mil|Location2.Y=2980.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C4-1(2710mil,2975mil) on Multi-Layer And Track (2670mil,2975mil)(2670mil,3175mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2704.375mil|Location2.X=2715.625mil|Location1.Y=3007.633mil|Location2.Y=3018.883mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2704.375mil|Location2.X=2715.625mil|Location1.Y=3007.633mil|Location2.Y=3018.883mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (6.484mil &lt; 10mil) Between Pad C4-1(2710mil,2975mil) on Multi-Layer And Track (2710mil,3020mil)(2710mil,3050mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [6.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2740.133mil|Location2.X=2751.383mil|Location1.Y=2969.375mil|Location2.Y=2980.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2740.133mil|Location2.X=2751.383mil|Location1.Y=2969.375mil|Location2.Y=2980.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C4-1(2710mil,2975mil) on Multi-Layer And Track (2750mil,2975mil)(2750mil,3175mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2668.617mil|Location2.X=2679.867mil|Location1.Y=3169.375mil|Location2.Y=3180.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2668.617mil|Location2.X=2679.867mil|Location1.Y=3169.375mil|Location2.Y=3180.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C4-2(2710mil,3175mil) on Multi-Layer And Track (2670mil,2975mil)(2670mil,3175mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2740.133mil|Location2.X=2751.383mil|Location1.Y=3169.375mil|Location2.Y=3180.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2740.133mil|Location2.X=2751.383mil|Location1.Y=3169.375mil|Location2.Y=3180.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C4-2(2710mil,3175mil) on Multi-Layer And Track (2750mil,2975mil)(2750mil,3175mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3515.617mil|Location2.X=3526.867mil|Location1.Y=2974.375mil|Location2.Y=2985.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3515.617mil|Location2.X=3526.867mil|Location1.Y=2974.375mil|Location2.Y=2985.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C6-1(3557mil,2980mil) on Multi-Layer And Track (3517mil,2780mil)(3517mil,2980mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3551.375mil|Location2.X=3562.625mil|Location1.Y=2936.117mil|Location2.Y=2947.367mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3551.375mil|Location2.X=3562.625mil|Location1.Y=2936.117mil|Location2.Y=2947.367mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (6.484mil &lt; 10mil) Between Pad C6-1(3557mil,2980mil) on Multi-Layer And Track (3557mil,2905mil)(3557mil,2935mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [6.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3587.133mil|Location2.X=3598.383mil|Location1.Y=2974.375mil|Location2.Y=2985.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3587.133mil|Location2.X=3598.383mil|Location1.Y=2974.375mil|Location2.Y=2985.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C6-1(3557mil,2980mil) on Multi-Layer And Track (3597mil,2780mil)(3597mil,2980mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3515.617mil|Location2.X=3526.867mil|Location1.Y=2774.375mil|Location2.Y=2785.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3515.617mil|Location2.X=3526.867mil|Location1.Y=2774.375mil|Location2.Y=2785.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C6-2(3557mil,2780mil) on Multi-Layer And Track (3517mil,2780mil)(3517mil,2980mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3587.133mil|Location2.X=3598.383mil|Location1.Y=2774.375mil|Location2.Y=2785.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3587.133mil|Location2.X=3598.383mil|Location1.Y=2774.375mil|Location2.Y=2785.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C6-2(3557mil,2780mil) on Multi-Layer And Track (3597mil,2780mil)(3597mil,2980mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=831.375mil|Location2.X=842.625mil|Location1.Y=447.617mil|Location2.Y=458.867mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=831.375mil|Location2.X=842.625mil|Location1.Y=447.617mil|Location2.Y=458.867mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C9-1(837mil,489mil) on Multi-Layer And Track (837mil,449mil)(1037mil,449mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=831.375mil|Location2.X=842.625mil|Location1.Y=519.133mil|Location2.Y=530.383mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=831.375mil|Location2.X=842.625mil|Location1.Y=519.133mil|Location2.Y=530.383mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C9-1(837mil,489mil) on Multi-Layer And Track (837mil,529mil)(1037mil,529mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=869.633mil|Location2.X=880.883mil|Location1.Y=483.375mil|Location2.Y=494.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=869.633mil|Location2.X=880.883mil|Location1.Y=483.375mil|Location2.Y=494.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (6.484mil &lt; 10mil) Between Pad C9-1(837mil,489mil) on Multi-Layer And Track (882mil,489mil)(912mil,489mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [6.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1031.375mil|Location2.X=1042.625mil|Location1.Y=447.617mil|Location2.Y=458.867mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1031.375mil|Location2.X=1042.625mil|Location1.Y=447.617mil|Location2.Y=458.867mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C9-2(1037mil,489mil) on Multi-Layer And Track (837mil,449mil)(1037mil,449mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1031.375mil|Location2.X=1042.625mil|Location1.Y=519.133mil|Location2.Y=530.383mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1031.375mil|Location2.X=1042.625mil|Location1.Y=519.133mil|Location2.Y=530.383mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (1.484mil &lt; 10mil) Between Pad C9-2(1037mil,489mil) on Multi-Layer And Track (837mil,529mil)(1037mil,529mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [1.484mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1045.167mil|Location2.X=1052.833mil|Location1.Y=1215.725mil|Location2.Y=1223.391mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1045.167mil|Location2.X=1052.833mil|Location1.Y=1215.725mil|Location2.Y=1223.391mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad R1-1(1049mil,1262mil) on Multi-Layer And Track (1049mil,1187mil)(1049mil,1237mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1049.167mil|Location2.X=1056.833mil|Location1.Y=817.167mil|Location2.Y=824.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1049.167mil|Location2.X=1056.833mil|Location1.Y=817.167mil|Location2.Y=824.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad R1-2(1054mil,782mil) on Multi-Layer And Track (1053mil,821mil)(1053mil,859mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDXRGVW2TIPGC0NFJJBJZRMQOCC452MKGKNOWM2FBXLGZZU1H2Y2C"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=10mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=721.13mil|Location2.X=732.38mil|Location1.Y=3444.362mil|Location2.Y=3455.612mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=721.13mil|Location2.X=732.38mil|Location1.Y=3444.362mil|Location2.Y=3455.612mil|Absolute=True">Silk To Silk Clearance Constraint: (8.51mil &lt; 10mil) Between Text "C3" (736.01mil,3459.984mil) on Top Overlay And Track (719mil,3318mil)(719mil,3518mil) on Top Overlay Silk Text to Silk Clearance [8.51mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=798.62mil|Location2.X=809.87mil|Location1.Y=3424.369mil|Location2.Y=3435.619mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=798.62mil|Location2.X=809.87mil|Location1.Y=3424.369mil|Location2.Y=3435.619mil|Absolute=True">Silk To Silk Clearance Constraint: (6.51mil &lt; 10mil) Between Text "C3" (736.01mil,3459.984mil) on Top Overlay And Track (810mil,2766mil)(810mil,3596mil) on Top Overlay Silk Text to Silk Clearance [6.51mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1341.167mil|Location2.X=1348.833mil|Location1.Y=2762.167mil|Location2.Y=2769.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1341.167mil|Location2.X=1348.833mil|Location1.Y=2762.167mil|Location2.Y=2769.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 10mil) Between Text "U1" (1345mil,2731mil) on Top Overlay And Track (810mil,2766mil)(2510mil,2766mil) on Top Overlay Silk Text to Silk Clearance [0mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDKCWFHYN3OLP1O4H1YE5JK4SUJEFF0FEA3BRKJSKMFDDDJ5SFFNSK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Net Antennae (Tolerance=0mil) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1402.315mil|Location2.X=1436.445mil|Location1.Y=1947.593mil|Location2.Y=1999.178mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1402.315mil|Location2.X=1436.445mil|Location1.Y=1947.593mil|Location2.Y=1999.178mil|Absolute=True">Net Antennae: Track (1211.543mil,1960.936mil)(1415.657mil,1960.936mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.894mil|Location2.X=1439.024mil|Location1.Y=1445.015mil|Location2.Y=1496.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.894mil|Location2.X=1439.024mil|Location1.Y=1445.015mil|Location2.Y=1496.599mil|Absolute=True">Net Antennae: Track (1214.122mil,1458.357mil)(1418.236mil,1458.357mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.736mil|Location2.X=1439.21mil|Location1.Y=1844.857mil|Location2.Y=1897.007mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.736mil|Location2.X=1439.21mil|Location1.Y=1844.857mil|Location2.Y=1897.007mil|Absolute=True">Net Antennae: Track (1214.122mil,1858.357mil)(1418.236mil,1858.357mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1402.315mil|Location2.X=1436.445mil|Location1.Y=1947.593mil|Location2.Y=1999.178mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1402.315mil|Location2.X=1436.445mil|Location1.Y=1947.593mil|Location2.Y=1999.178mil|Absolute=True">Net Antennae: Track (1415.657mil,1960.936mil)(1418.236mil,1958.357mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.894mil|Location2.X=1439.024mil|Location1.Y=1945.015mil|Location2.Y=1996.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.894mil|Location2.X=1439.024mil|Location1.Y=1945.015mil|Location2.Y=1996.599mil|Absolute=True">Net Antennae: Track (1415.657mil,1960.936mil)(1418.236mil,1958.357mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1403.604mil|Location2.X=1437.735mil|Location1.Y=1446.304mil|Location2.Y=1497.889mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1403.604mil|Location2.X=1437.735mil|Location1.Y=1446.304mil|Location2.Y=1497.889mil|Absolute=True">Net Antennae: Track (1416.947mil,1459.647mil)(1418.236mil,1458.357mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.894mil|Location2.X=1439.024mil|Location1.Y=1445.015mil|Location2.Y=1496.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.894mil|Location2.X=1439.024mil|Location1.Y=1445.015mil|Location2.Y=1496.599mil|Absolute=True">Net Antennae: Track (1416.947mil,1459.647mil)(1418.236mil,1458.357mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1403.604mil|Location2.X=1437.735mil|Location1.Y=1946.304mil|Location2.Y=1997.889mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1403.604mil|Location2.X=1437.735mil|Location1.Y=1946.304mil|Location2.Y=1997.889mil|Absolute=True">Net Antennae: Track (1416.947mil,1959.647mil)(1418.236mil,1958.357mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.894mil|Location2.X=1439.024mil|Location1.Y=1945.015mil|Location2.Y=1996.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.894mil|Location2.X=1439.024mil|Location1.Y=1945.015mil|Location2.Y=1996.599mil|Absolute=True">Net Antennae: Track (1416.947mil,1959.647mil)(1418.236mil,1958.357mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.894mil|Location2.X=1439.024mil|Location1.Y=1945.015mil|Location2.Y=1996.599mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.894mil|Location2.X=1439.024mil|Location1.Y=1945.015mil|Location2.Y=1996.599mil|Absolute=True">Net Antennae: Track (1417.449mil,1957.57mil)(1418.236mil,1958.357mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.106mil|Location2.X=1438.237mil|Location1.Y=1944.227mil|Location2.Y=1995.812mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\ADMIN\Downloads\Nguyen Ngoc Vu-231432398\xe can bang\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1404.106mil|Location2.X=1438.237mil|Location1.Y=1944.227mil|Location2.Y=1995.812mil|Absolute=True">Net Antennae: Track (1417.449mil,1957.57mil)(1418.236mil,1958.357mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

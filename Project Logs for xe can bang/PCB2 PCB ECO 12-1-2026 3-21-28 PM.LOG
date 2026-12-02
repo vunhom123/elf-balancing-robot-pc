@@ -1,0 +1,17 @@
+Removed Member From Class: ClassName=Sheet2 Member=H1
+Added Component: Designator=R?(RES-1/2W)
+Add component (AddParameter): Name = "Class"; Value = "Passive"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "Generic Components"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published"; Value = "08/06/2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Hobart Technology Centre"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SubClass"; Value = "R"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=R?-2
+Added Pin To Net: NetName=ENB Pin=U4-10
+Added Pin To Net: NetName=ENA Pin=U4-16
+Added Pin To Net: NetName=STBY Pin=C8-9
+Added Pin To Net: NetName=STBY Pin=R?-1
+Added Pin To Net: NetName=STBY Pin=U1-9
+Added Pin To Net: NetName=STBY Pin=U4-13
+Added Net: Name=STBY
+Added Member To Class: ClassName=Sheet2 Member=Component R? Res
+Added Room: Name=Sheet2
